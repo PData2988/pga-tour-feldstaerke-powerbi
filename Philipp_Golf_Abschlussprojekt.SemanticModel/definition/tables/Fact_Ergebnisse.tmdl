@@ -1,0 +1,356 @@
+table Fact_Ergebnisse
+	lineageTag: ea00b49f-b3d4-4974-a4a7-ab7d01de8326
+
+	column Tournamentid
+		dataType: int64
+		formatString: 0
+		lineageTag: ec9ad863-717f-466e-95dc-febb383de1b5
+		summarizeBy: none
+		sourceColumn: Tournamentid
+
+		annotation SummarizationSetBy = Automatic
+
+	column spielerid
+		dataType: int64
+		formatString: 0
+		lineageTag: 2318fbb9-f749-4459-8c16-3ad93d0f4c35
+		summarizeBy: none
+		sourceColumn: spielerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Par_Gesamt
+		dataType: int64
+		formatString: 0
+		lineageTag: 900fd331-9722-4ea4-89b4-b689d36c5f8f
+		summarizeBy: sum
+		sourceColumn: Par_Gesamt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Schläge_Gesamt
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d2231f3-8c44-497c-8e22-edfdd5b5a471
+		summarizeBy: sum
+		sourceColumn: Schläge_Gesamt
+
+		annotation SummarizationSetBy = Automatic
+
+	column DKP_Scoring
+		dataType: int64
+		formatString: 0
+		lineageTag: c8d580af-3708-407f-af5e-41153ac12069
+		summarizeBy: sum
+		sourceColumn: DKP_Scoring
+
+		annotation SummarizationSetBy = Automatic
+
+	column FDP_Scoring
+		dataType: int64
+		formatString: 0
+		lineageTag: b0a4c120-9cf8-4b6b-be0c-fa6af08e3fc8
+		summarizeBy: sum
+		sourceColumn: FDP_Scoring
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDP_Scoring
+		dataType: int64
+		formatString: 0
+		lineageTag: 03cec97b-e563-40bc-8ce4-9d65dedd6e23
+		summarizeBy: sum
+		sourceColumn: SDP_Scoring
+
+		annotation SummarizationSetBy = Automatic
+
+	column DKP_Streak_Bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e263859-e15e-4d8f-8398-7282257eeedc
+		summarizeBy: sum
+		sourceColumn: DKP_Streak_Bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column FDP_Streak_Bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b6a4259-150b-4a44-811e-55dabf457277
+		summarizeBy: sum
+		sourceColumn: FDP_Streak_Bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDP_Streak_Bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: f665c2d4-0ed0-48e8-bbd2-18efb3c58a16
+		summarizeBy: sum
+		sourceColumn: SDP_Streak_Bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anzahl_Runden
+		dataType: int64
+		formatString: 0
+		lineageTag: f3444263-9896-45d6-ac37-cd31bc3079b5
+		summarizeBy: sum
+		sourceColumn: Anzahl_Runden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cut_Geschafft
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d847662-f864-4d2a-a559-c4ec007e130f
+		summarizeBy: sum
+		sourceColumn: Cut_Geschafft
+
+		annotation SummarizationSetBy = Automatic
+
+	column Platzierung
+		dataType: double
+		lineageTag: 1d2f926d-0185-4030-bc65-4f13a2118d20
+		summarizeBy: sum
+		sourceColumn: Platzierung
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DKP_Platzierungs_bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: ac1f5547-2bd8-4d12-90b4-e2d3581ccce1
+		summarizeBy: sum
+		sourceColumn: DKP_Platzierungs_bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column FDP_Platzierungs_bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: 5275e79d-0739-47ef-8a0f-6348bc8aa555
+		summarizeBy: sum
+		sourceColumn: FDP_Platzierungs_bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDP_Platzierungs_bonus
+		dataType: int64
+		formatString: 0
+		lineageTag: ac7d944a-c8e6-459d-aeb6-b010a4e1886e
+		summarizeBy: sum
+		sourceColumn: SDP_Platzierungs_bonus
+
+		annotation SummarizationSetBy = Automatic
+
+	column DKP_Gesamt
+		dataType: int64
+		formatString: 0
+		lineageTag: d280f879-456b-420a-9dd9-fc294e8626f1
+		summarizeBy: sum
+		sourceColumn: DKP_Gesamt
+
+		annotation SummarizationSetBy = Automatic
+
+	column FDP_Gesamt
+		dataType: int64
+		formatString: 0
+		lineageTag: 5db320f1-23b5-4d11-bc4c-e09eeccf06c1
+		summarizeBy: sum
+		sourceColumn: FDP_Gesamt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SDP_Gesamt
+		dataType: int64
+		formatString: 0
+		lineageTag: 33127810-5038-4832-9ab0-4d288796c499
+		summarizeBy: sum
+		sourceColumn: SDP_Gesamt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finish_Code
+		dataType: string
+		lineageTag: 884408ab-3004-4f3b-8952-a5fdf91cc215
+		summarizeBy: none
+		sourceColumn: Finish_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column SG_Putting
+		dataType: double
+		lineageTag: 6759dc60-3da4-4f83-895a-29b90629f8cc
+		summarizeBy: sum
+		sourceColumn: SG_Putting
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SG_AroundGreen
+		dataType: double
+		lineageTag: 7adad8c0-a90b-4d53-9ab0-2828683a8f18
+		summarizeBy: sum
+		sourceColumn: SG_AroundGreen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SG_Approach
+		dataType: double
+		lineageTag: 22630a8d-c9ee-48d7-9a03-7e0ef476c317
+		summarizeBy: sum
+		sourceColumn: SG_Approach
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SG_OffTee
+		dataType: double
+		lineageTag: e8f61505-6479-4ab7-b436-172052416995
+		summarizeBy: sum
+		sourceColumn: SG_OffTee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SG_TeetoGreen
+		dataType: double
+		lineageTag: fa57c7a1-db25-4cfd-b88e-6edff1f3b6c4
+		summarizeBy: sum
+		sourceColumn: SG_TeetoGreen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SG_Total
+		dataType: double
+		lineageTag: 8cc84d91-9a41-4bc7-99d9-edf03add5a08
+		summarizeBy: sum
+		sourceColumn: SG_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Fact_Ergebnisse","TableItemName":"SG_Total (Container)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Hat_SG_Daten
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2f6bc6f7-4b81-4e5d-bc0b-f9bc95a32579
+		summarizeBy: none
+		sourceColumn: Hat_SG_Daten
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Platzierung Text'
+		dataType: string
+		lineageTag: 7dbae1ff-5473-4cb3-8ff4-07522c75b27b
+		summarizeBy: none
+		sourceColumn: Platzierung Text
+		sortByColumn: Pos_Sortierhilfe
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pos_Sortierhilfe =
+			
+			IF(
+			    ISBLANK(Fact_Ergebnisse[Platzierung]),
+			    9999,
+			    Fact_Ergebnisse[Platzierung]
+			)
+		isHidden
+		lineageTag: 1a463abf-ab28-45f3-92ac-185c7ca06bed
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SG_Total (Container)' =
+			IF(
+				ISBLANK('Fact_Ergebnisse'[SG_Total]),
+				BLANK(),
+				IF(
+					'Fact_Ergebnisse'[SG_Total] >= 0,
+					ROUNDDOWN('Fact_Ergebnisse'[SG_Total], 0),
+					ROUNDUP('Fact_Ergebnisse'[SG_Total], 0)
+				)
+			)
+		lineageTag: 716c2e90-286a-41de-8cfd-751ec7c852ef
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Fact_Ergebnisse"
+				          }
+				        },
+				        "Property": "SG_Total"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 1.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"f","Entity":"Fact_Ergebnisse"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"SG_Total"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"f"}},"Property":"SG_Total"}},"Size":1.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Ergebnisse = m
+		mode: import
+		queryGroup: Product
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+				    #"Ersetzter Wert4" = Table.ReplaceValue(#"Geänderter Typ",".",",",Replacer.ReplaceText,{"sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+				    #"Entfernte Spalten" = Table.RemoveColumns(#"Ersetzter Wert4",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+				    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+				    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+				    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+				    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+				    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+				    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+				    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+				    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+				    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+				    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+				    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+				    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+				    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+				    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"Player_initial_last", "player", "tournament name", "course", "date", "purse (Mio.)", "season", "no_cut"}),
+				    #"Umbenannte Spalten2" = Table.RenameColumns(#"Entfernte Spalten1",{{"hole_par", "Par_Gesamt"}, {"strokes", "Schläge_Gesamt"}, {"hole_DKP", "DKP_Scoring"}, {"hole_FDP", "FDP_Scoring"}, {"hole_SDP", "SDP_Scoring"}, {"streak_DKP", "DKP_Streak_Bonus"}, {"streak_FDP", "FDP_Streak_Bonus"}, {"streak_SDP", "SDP_Streak_Bonus"}, {"n_rounds", "Anzahl_Runden"}, {"made_cut", "Cut_Geschafft"}, {"pos", "Platzierung"}, {"finish_DKP", "DKP_Platzierungs_bonus"}, {"finish_FDP", "FDP_Platzierungs_bonus"}, {"finish_SDP", "SDP_Platzierungs_bonus"}, {"total_DKP", "DKP_Gesamt"}, {"total_FDP", "FDP_Gesamt"}, {"total_SDP", "SDP_Gesamt"}, {"Finish", "Finish_Code"}, {"sg_putt", "SG_Putting"}, {"sg_arg", "SG_AroundGreen"}, {"sg_app", "SG_Approach"}, {"sg_ott", "SG_OffTee"}, {"sg_t2g", "SG_TeetoGreen"}, {"sg_total", "SG_Total"}, {"pos_display", "Platzierung Text"}, {"player id", "spielerid"}, {"tournament id", "Tournamentid"}})
+				in
+				    #"Umbenannte Spalten2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

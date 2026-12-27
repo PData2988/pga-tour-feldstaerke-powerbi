@@ -1,0 +1,796 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Nav_Feldstärke",
+  "name": "a4124ce4307ad15ca673",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "29af05abf9096dbc0a02",
+    "sections": {
+      "29af05abf9096dbc0a02": {
+        "visualContainers": {
+          "8e88e89dae6145e1fa2b": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "94a493aebdc81ee9bc9d": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "3a238b5f19ee94945e25": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "39312647e15a39c98277",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "778a4daf2e27082b0300",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_Approach"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6aeb7abd9ac950c684d6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_AroundGreen"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d6cb41fcb1756e005dd4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_OffTee"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2900ebcd70dbba58c154",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_Putting"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a1a03136597da2b0b3dd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_Approach"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2861ecd2ca32ff06ab56": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "d741ab5e4b7440a5e04c": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "26d8c91719d9e04cace2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d5bcbf35a1d0ab624de3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Spannweite_je_Turnier_SG_Total"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Spannweite_je_Turnier_SG_Total"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "82aa3f1b5b90b20aa9c4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4a32534f1ce6333a21a2",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "Dim_Tournaments",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "Ausreißer_Kategorie_Fix"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Normal'"
+                                  }
+                                }
+                              ],
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'Ausreißer (≥1,5σ)'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Ausreißer_Kategorie_Fix"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "87c3c928463a14360c1d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "25a4010107b43244b06c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Tournamentid"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4b3faefe9000264aa0b0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Tournament Name"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "54b95b6f9db42870e364",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Course"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9fc3ce2e8be369214bc0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Saison"
+                        }
+                      },
+                      "Function": 4
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f32b902010bb0c7d4e3d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_SG_Total"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "activeProjections": {
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  }
+                ],
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Tournamentid"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_SG_Total"
+                    }
+                  }
+                ],
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  }
+                ],
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Tournamentid"
+                    }
+                  }
+                ],
+                "Tooltips": [
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Tournament Name"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Course"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Saison"
+                        }
+                      },
+                      "Function": 4
+                    }
+                  }
+                ],
+                "Series": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Ausreißer_Kategorie_Fix"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Y": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "SG_Kategorie_Parameter"
+                          }
+                        },
+                        "Property": "SG_Kategorie_Parameter"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "b08cddc69b6b54384fec": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "9ce6247ddd497c779c2d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c48317929ecd8a479723": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e6ee3633c75599dde0b0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "SG_Kategorie_Parameter"
+                        }
+                      },
+                      "Property": "SG_Kategorie_Parameter"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "s",
+                                "Entity": "SG_Kategorie_Parameter",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "s"
+                                            }
+                                          },
+                                          "Property": "SG_Kategorie_Parameter Felder"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''Basis-Measures''[AVG_SG_Total]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "SG_Kategorie_Parameter"
+                        }
+                      },
+                      "Property": "SG_Kategorie_Parameter"
+                    }
+                  }
+                ]
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "SG_Kategorie_Parameter"
+                              }
+                            },
+                            "Property": "SG_Kategorie_Parameter Felder"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''Basis-Measures''[AVG_SG_Total]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Total"
+                }
+              ]
+            }
+          },
+          "191d5f8b70039e6222e8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a3ca2047869899501280",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "false"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "19db588110af0ccad7c0": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "df458bb2e84fcc0d43b2": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c423dd09c7e6a4ccc70e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d539ea2ea112f6629226": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ecfa8cc936f8328b3e75": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "420a62070b383fc3a956": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

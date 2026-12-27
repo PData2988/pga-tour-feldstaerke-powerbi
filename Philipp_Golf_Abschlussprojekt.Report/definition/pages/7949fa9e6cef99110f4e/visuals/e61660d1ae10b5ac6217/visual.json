@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e61660d1ae10b5ac6217",
+  "position": {
+    "x": 190,
+    "y": 371.11111111111109,
+    "z": 7000,
+    "height": 708.88888888888891,
+    "width": 722.22222222222217,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Player"
+                    }
+                  },
+                  "Property": "Spieler"
+                }
+              },
+              "queryRef": "Dim_Player.Spieler",
+              "nativeQueryRef": "Spieler"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "Platzierung Text"
+                }
+              },
+              "queryRef": "Fact_Ergebnisse.Platzierung Text",
+              "nativeQueryRef": "Platzierung",
+              "displayName": "Platzierung"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "SG_Total"
+                }
+              },
+              "queryRef": "Sum(Fact_Ergebnisse.SG_Total)",
+              "nativeQueryRef": "SG_Total1",
+              "displayName": "SG_Total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "SG_OffTee"
+                }
+              },
+              "queryRef": "Sum(Fact_Ergebnisse.SG_OffTee)",
+              "nativeQueryRef": "SG_OffTee1",
+              "displayName": "SG_OffTee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "SG_Approach"
+                }
+              },
+              "queryRef": "Sum(Fact_Ergebnisse.SG_Approach)",
+              "nativeQueryRef": "SG_Approach1",
+              "displayName": "SG_Approach"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "SG_AroundGreen"
+                }
+              },
+              "queryRef": "Sum(Fact_Ergebnisse.SG_AroundGreen)",
+              "nativeQueryRef": "SG_AroundGreen1",
+              "displayName": "SG_AroundGreen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Ergebnisse"
+                    }
+                  },
+                  "Property": "SG_Putting"
+                }
+              },
+              "queryRef": "Sum(Fact_Ergebnisse.SG_Putting)",
+              "nativeQueryRef": "SG_Putting1",
+              "displayName": "SG_Putting"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Ergebnisse"
+                  }
+                },
+                "Property": "Platzierung Text"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

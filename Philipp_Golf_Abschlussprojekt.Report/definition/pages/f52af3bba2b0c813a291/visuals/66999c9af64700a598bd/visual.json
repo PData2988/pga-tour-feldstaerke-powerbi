@@ -1,0 +1,267 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "66999c9af64700a598bd",
+  "position": {
+    "x": 177.5,
+    "y": 125,
+    "z": 2000,
+    "height": 405,
+    "width": 738.75,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "azureMap",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Hierarchy": "Land Hierarchie"
+                    }
+                  },
+                  "Level": "Land"
+                }
+              },
+              "queryRef": "Dim_Tournaments.Land Hierarchie.Land",
+              "nativeQueryRef": "Land Hierarchie Land",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Hierarchy": "Land Hierarchie"
+                    }
+                  },
+                  "Level": "Region/Staat"
+                }
+              },
+              "queryRef": "Dim_Tournaments.Land Hierarchie.Region/Staat",
+              "nativeQueryRef": "Land Hierarchie Region/Staat",
+              "active": false
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Hierarchy": "Land Hierarchie"
+                    }
+                  },
+                  "Level": "Course_Ort"
+                }
+              },
+              "queryRef": "Dim_Tournaments.Land Hierarchie.Course_Ort",
+              "nativeQueryRef": "Land Hierarchie Course_Ort",
+              "active": false
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Basis-Measures"
+                    }
+                  },
+                  "Property": "Turniere_Liste"
+                }
+              },
+              "queryRef": "Basis-Measures.Turniere_Liste",
+              "nativeQueryRef": "Turniere_Liste"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Basis-Measures"
+                    }
+                  },
+                  "Property": "Anzhal Turniere"
+                }
+              },
+              "queryRef": "Basis-Measures.Anzhal Turniere",
+              "nativeQueryRef": "Anzhal Turniere"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Basis-Measures"
+                    }
+                  },
+                  "Property": "AVG_Preisgeld"
+                }
+              },
+              "queryRef": "Basis-Measures.AVG_Preisgeld",
+              "nativeQueryRef": "AVG_Preisgeld"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "mapControls": [
+        {
+          "properties": {
+            "zoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.43D"
+                }
+              }
+            },
+            "centerLongitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "-142.36440000000005D"
+                }
+              }
+            },
+            "centerLatitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "62.62627987553472D"
+                }
+              }
+            },
+            "defaultStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'road_shaded_relief'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "filledMap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Basis-Measures"
+                            }
+                          },
+                          "Property": "AVG_Preisgeld"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F5E9C8'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#8A6D1A'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "bubbleLayer": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Preisgeld im Detail – vom Land bis zum Ort'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

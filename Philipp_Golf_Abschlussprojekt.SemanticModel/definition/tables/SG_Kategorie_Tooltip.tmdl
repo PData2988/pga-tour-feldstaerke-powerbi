@@ -1,0 +1,17 @@
+table SG_Kategorie_Tooltip
+	lineageTag: b7432a94-ebf5-44ff-ac99-90fb9c06ffb1
+
+	column Kategorie
+		lineageTag: 7083990b-c8c6-4da7-bdad-817b475ee351
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kategorie]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SG_Kategorie_Tooltip = calculated
+		mode: import
+		source = DATATABLE("Kategorie", STRING, {{"Putting"},{"Approach"},{"OffTee"},{"AroundGreen"}})
+
+	annotation PBI_Id = e1eeae9217204c8ab5437526ef853c65
+

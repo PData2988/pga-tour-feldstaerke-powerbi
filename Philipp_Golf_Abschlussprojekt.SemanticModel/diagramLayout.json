@@ -1,0 +1,188 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 490,
+            "y": 480
+          },
+          "nodeIndex": "Dim_Datum",
+          "nodeLineageTag": "d3a2f9ac-4bd5-4ed7-aa0e-15306bfc4d5c",
+          "size": {
+            "height": 251,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 849,
+            "y": 845
+          },
+          "nodeIndex": "Dim_Player",
+          "nodeLineageTag": "25993807-2143-41c0-a58a-bbfb14cf5779",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1132,
+            "y": 10
+          },
+          "nodeIndex": "Fact_Ergebnisse",
+          "nodeLineageTag": "ea00b49f-b3d4-4974-a4a7-ab7d01de8326",
+          "size": {
+            "height": 804,
+            "width": 216
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 742,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Tournaments",
+          "nodeLineageTag": "0ad39b9e-35a6-434f-9559-8a06d6130fc1",
+          "size": {
+            "height": 367,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 236,
+            "y": 0
+          },
+          "nodeIndex": "Analyse-Mearures",
+          "nodeLineageTag": "8de36c90-f886-43af-937b-89edb2420218",
+          "size": {
+            "height": 849,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 13
+          },
+          "nodeIndex": "Basis-Measures",
+          "nodeLineageTag": "304ec3f0-4e6b-4172-aa4e-34e5d3e3b5e2",
+          "size": {
+            "height": 346,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1398,
+            "y": 374.5
+          },
+          "nodeIndex": "Ausreißer Schwelle SD",
+          "nodeLineageTag": "c121c22e-d281-43fb-b6c8-af6b9adc3b25",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1682,
+            "y": 410.5
+          },
+          "nodeIndex": "SG_Kategorie_Parameter",
+          "nodeLineageTag": "75928654-d3be-4f31-9d6a-13060c4c17d6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1966,
+            "y": 386.5
+          },
+          "nodeIndex": "SG_Kategorie_Tooltip",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2250,
+            "y": 374.5
+          },
+          "nodeIndex": "Verbesserung_SG",
+          "nodeLineageTag": "a3559eb4-8708-48c2-bf03-c98538ec0648",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2534,
+            "y": 386.5
+          },
+          "nodeIndex": "Kategorie_Auswahl_Sim",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2818,
+            "y": 410.5
+          },
+          "nodeIndex": "Kategorie",
+          "nodeLineageTag": "e5d41614-4145-4152-837a-5759eaf9e262",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3102,
+            "y": 386.5
+          },
+          "nodeIndex": "Kategorie_Anzeige",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle Tabellen",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle Tabellen",
+  "defaultDiagram": "Alle Tabellen"
+}

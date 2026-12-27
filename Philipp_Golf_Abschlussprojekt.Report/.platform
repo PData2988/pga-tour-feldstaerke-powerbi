@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Philipp_Golf_Abschlussprojekt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eee4d5e5-7881-4f8c-a51e-4a74ac3a1410"
+  }
+}

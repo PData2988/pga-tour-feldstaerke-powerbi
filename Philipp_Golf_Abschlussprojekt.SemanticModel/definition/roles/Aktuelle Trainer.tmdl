@@ -1,0 +1,7 @@
+role 'Aktuelle Trainer'
+	modelPermission: read
+
+	tablePermission Dim_Tournaments = [Saison] >= 2020
+
+	annotation PBI_Id = 5c5f55c0e4274705b23f81788dd0fe35
+

@@ -1,0 +1,49 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// QuellDaten
+queryGroup Row
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Staging
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Staging\Dim_Player
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Product
+
+	annotation PBI_QueryGroupOrder = 3
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["STG_FactErgebnisse","Row_ASA All PGA Raw Data - Tourn Level","STG_DimPlayer","Fact_Ergebnisse","Dim_Tournaments","Dim_Player","STG_DimTournements","STG_Mapping Table","Basis-Measures","Analyse-Mearures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Player
+ref table Fact_Ergebnisse
+ref table Dim_Tournaments
+ref table Dim_Datum
+ref table Basis-Measures
+ref table Analyse-Mearures
+ref table 'Ausreißer Schwelle SD'
+ref table SG_Kategorie_Parameter
+ref table SG_Kategorie_Tooltip
+ref table Verbesserung_SG
+ref table Kategorie_Auswahl_Sim
+ref table Kategorie
+ref table Kategorie_Anzeige
+
+ref role 'Aktuelle Trainer'
+
+ref cultureInfo de-DE
+

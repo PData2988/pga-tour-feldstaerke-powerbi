@@ -1,0 +1,12 @@
+relationship AutoDetected_8d5ad8a7-02cd-4355-a41b-7d3a22888a71
+	fromColumn: Fact_Ergebnisse.spielerid
+	toColumn: Dim_Player.spielerid
+
+relationship AutoDetected_5cbfc0fa-2f2e-40a2-a8f5-9b60bfcd5aac
+	fromColumn: Fact_Ergebnisse.Tournamentid
+	toColumn: Dim_Tournaments.Tournamentid
+
+relationship 5e99f947-d89b-6c2e-130a-f99fccc195b5
+	fromColumn: Dim_Tournaments.Datum
+	toColumn: Dim_Datum.Datum
+

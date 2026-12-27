@@ -1,0 +1,144 @@
+expression STG_DimPlayer =
+		let
+		    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+		    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+		    #"Entfernte Spalten" = Table.RemoveColumns(#"Geänderter Typ",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+		    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+		    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+		    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+		    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+		    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+		    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+		    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+		    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+		    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+		    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+		    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+		    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+		    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+		    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"tournament id", "hole_par", "strokes", "hole_DKP", "hole_FDP", "hole_SDP", "streak_DKP", "streak_FDP", "streak_SDP", "n_rounds", "made_cut", "pos", "finish_DKP", "finish_FDP", "finish_SDP", "total_DKP", "total_FDP", "total_SDP", "tournament name", "course", "date", "purse (Mio.)", "season", "no_cut", "Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total", "Hat_SG_Daten", "pos_display"}),
+		    #"Neu angeordnete Spalten" = Table.ReorderColumns(#"Entfernte Spalten1",{"player id", "Player_initial_last", "player"}),
+		    #"Entfernte Spalten2" = Table.RemoveColumns(#"Neu angeordnete Spalten",{"Player_initial_last"}),
+		    #"Entfernte Duplikate" = Table.Distinct(#"Entfernte Spalten2", {"player"}),
+		    #"Umbenannte Spalten2" = Table.RenameColumns(#"Entfernte Duplikate",{{"player id", "playerid"}})
+		in
+		    #"Umbenannte Spalten2"
+	lineageTag: 9b82bec2-3796-4b06-9ceb-c9f6425583da
+	queryGroup: Staging\Dim_Player
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression STG_DimTournements =
+		let
+		    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+		    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+		    #"Ersetzter Wert6" = Table.ReplaceValue(#"Geänderter Typ",".",",",Replacer.ReplaceText,{"purse"}),
+		    #"Geänderter Typ9" = Table.TransformColumnTypes(#"Ersetzter Wert6",{{"purse", Currency.Type}}),
+		    #"Sortierte Zeilen3" = Table.Sort(#"Geänderter Typ9",{{"purse", Order.Descending}}),
+		    #"Sortierte Zeilen2" = Table.Sort(#"Sortierte Zeilen3",{{"purse", Order.Descending}}),
+		    #"Sortierte Zeilen1" = Table.Sort(#"Sortierte Zeilen2",{{"purse", Order.Descending}}),
+		    #"Entfernte Spalten" = Table.RemoveColumns(#"Sortierte Zeilen1",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+		    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+		    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+		    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+		    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+		    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+		    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+		    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+		    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+		    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+		    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+		    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+		    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+		    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+		    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"Player_initial_last", "player id", "hole_par", "strokes", "hole_DKP", "hole_FDP", "hole_SDP", "streak_DKP", "streak_FDP", "streak_SDP", "n_rounds", "made_cut", "pos", "finish_DKP", "finish_FDP", "finish_SDP", "total_DKP", "total_FDP", "total_SDP", "player", "Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total", "Hat_SG_Daten", "pos_display"}),
+		    #"Entfernte Duplikate" = Table.Distinct(#"Entfernte Spalten1", {"tournament id"}),
+		    #"Spalte nach Trennzeichen teilen" = Table.SplitColumn(#"Entfernte Duplikate", "course", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"course.1", "course.2"}),
+		    #"Geänderter Typ6" = Table.TransformColumnTypes(#"Spalte nach Trennzeichen teilen",{{"course.1", type text}, {"course.2", type text}}),
+		    #"Spalte nach Trennzeichen teilen1" = Table.SplitColumn(#"Geänderter Typ6", "course.2", Splitter.SplitTextByEachDelimiter({","}, QuoteStyle.Csv, false), {"course.2.1", "course.2.2"}),
+		    #"Geänderter Typ7" = Table.TransformColumnTypes(#"Spalte nach Trennzeichen teilen1",{{"course.2.1", type text}, {"course.2.2", type text}}),
+		    #"Ersetzter Wert4" = Table.ReplaceValue(#"Geänderter Typ7"," Hamilton","Ontario",Replacer.ReplaceText,{"course.2.1"}),
+		    #"Ersetzter Wert5" = Table.ReplaceValue(#"Ersetzter Wert4"," Ontario, Canada","Canada",Replacer.ReplaceText,{"course.2.2"}),
+		    #"Umbenannte Spalten2" = Table.RenameColumns(#"Ersetzter Wert5",{{"course.2.1", "course_location"}, {"course.1", "course"}, {"course.2.2", "region"}}),
+		    #"Abgeschnittener Text" = Table.TransformColumns(#"Umbenannte Spalten2",{{"region", Text.Trim, type text}}),
+		    #"Hinzugefügte benutzerdefinierte Spalte1" = Table.AddColumn(#"Abgeschnittener Text", "country", each if Text.Length([region]) = 2 then "USA" else [region]),
+		    #"Neu angeordnete Spalten" = Table.ReorderColumns(#"Hinzugefügte benutzerdefinierte Spalte1",{"tournament id", "tournament name", "course", "course_location", "region", "country", "date", "purse (Mio.)", "season", "no_cut"}),
+		    #"Zusammengeführte Abfragen" = Table.NestedJoin(#"Neu angeordnete Spalten", {"region"}, #"STG_Mapping Table", {"Code"}, "STG_Mapping Table", JoinKind.LeftOuter),
+		    #"Erweiterte STG_Mapping Table" = Table.ExpandTableColumn(#"Zusammengeführte Abfragen", "STG_Mapping Table", {"state"}, {"STG_Mapping Table.state"}),
+		    #"Neu angeordnete Spalten1" = Table.ReorderColumns(#"Erweiterte STG_Mapping Table",{"tournament id", "tournament name", "course", "course_location", "region", "STG_Mapping Table.state", "country", "date", "purse (Mio.)", "season", "no_cut"}),
+		    #"Geänderter Typ8" = Table.TransformColumnTypes(#"Neu angeordnete Spalten1",{{"country", type text}}),
+		    #"Sortierte Zeilen" = Table.Sort(#"Geänderter Typ8",{{"purse (Mio.)", Order.Descending}})
+		in
+		    #"Sortierte Zeilen"
+	lineageTag: 1366878f-a1e3-43c7-881d-139ce0bffa1d
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'STG_Mapping Table' =
+		let
+		    Quelle = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XdHNbsIwDAfwV0E98xKoE59rQALRMcTBKxm1yGIUpzD29Ivj7DIpl/wUO/84x2M1ea3G1cTBB3xBdRoneBcI+ENeoZ4kqMHhJwWPxXZi5L3tInZDzDiVVlNHAc96aiaVM0vhUsrmiwRzeABi3i+kYuEcekJWMSL+jFBuXx0SrKyPQ3d9ZmmkawPM0PUD2xi1snnJHJ4O/FlFbmuw6/ECXsVkSbGZovZv1pmYaQgaqtkWkXW7KZo6oaEQ+1ENgVJiLTdLcfsYLW1gqwHNPtsdyhjMoZw5ULhmWc+TrHsk3a1kd3XQU/mDjTxxY73np7vD39C3kmFLw/8MO3nVzsqr2Fqlt0zfoLNppV8L3KO/RNJZtDKdFrkjz1hIgreW42iP6c/yvadf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Code = _t, state = _t]),
+		    #"Geänderter Typ" = Table.TransformColumnTypes(Quelle,{{"Code", type text}, {"state", type text}})
+		in
+		    #"Geänderter Typ"
+	lineageTag: 11219ce8-b73c-4427-a43e-cba6279a678f
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression STG_FactErgebnisse =
+		let
+		    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+		    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+		    #"Entfernte Spalten" = Table.RemoveColumns(#"Geänderter Typ",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+		    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+		    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+		    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+		    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+		    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+		    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+		    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+		    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+		    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+		    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+		    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+		    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+		    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+		    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"Player_initial_last", "player", "tournament name", "course", "date", "purse (Mio.)", "season", "no_cut"}),
+		    #"Umbenannte Spalten2" = Table.RenameColumns(#"Entfernte Spalten1",{{"hole_par", "Par_Gesamt"}, {"strokes", "Schläge_Gesamt"}, {"hole_DKP", "DKP_Scoring"}, {"hole_FDP", "FDP_Scoring"}, {"hole_SDP", "SDP_Scoring"}, {"streak_DKP", "DKP_Streak_Bonus"}, {"streak_FDP", "FDP_Streak_Bonus"}, {"streak_SDP", "SDP_Streak_Bonus"}, {"n_rounds", "Anzahl_Runden"}, {"made_cut", "Cut_Geschafft"}, {"pos", "Platzierung"}, {"finish_DKP", "DKP_Platzierungs_bonus"}, {"finish_FDP", "FDP_Platzierungs_bonus"}, {"finish_SDP", "SDP_Platzierungs_bonus"}, {"total_DKP", "DKP_Gesamt"}, {"total_FDP", "FDP_Gesamt"}, {"total_SDP", "SDP_Gesamt"}, {"Finish", "Finish_Code"}, {"sg_putt", "SG_Putting"}, {"sg_arg", "SG_AroundGreen"}, {"sg_app", "SG_Approach"}, {"sg_ott", "SG_OffTee"}, {"sg_t2g", "SG_TeetoGreen"}, {"sg_total", "SG_Total"}, {"pos_display", "Platzierung Text"}})
+		in
+		    #"Umbenannte Spalten2"
+	lineageTag: b6bd8b04-1d85-4c9d-8b96-2e26b6db0e01
+	queryGroup: Staging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Row_ASA All PGA Raw Data - Tourn Level' =
+		let
+		    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+		    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date}, {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+		    #"Sortierte Zeilen" = Table.Sort(#"Geänderter Typ",{{"purse", Order.Descending}}),
+		    #"Ersetzter Wert" = Table.ReplaceValue(#"Sortierte Zeilen",".",",",Replacer.ReplaceText,{"purse"}),
+		    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Ersetzter Wert",{{"purse", Currency.Type}}),
+		    #"Sortierte Zeilen1" = Table.Sort(#"Geänderter Typ1",{{"purse", Order.Descending}})
+		in
+		    #"Sortierte Zeilen1"
+	lineageTag: 4366ba7e-5958-4487-831f-37b6a115ec11
+	queryGroup: Row
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

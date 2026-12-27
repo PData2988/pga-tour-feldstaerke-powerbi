@@ -1,0 +1,724 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Nav_Spieler",
+  "name": "7bd09649d228e9e78d17",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "f52af3bba2b0c813a291",
+    "sections": {
+      "f52af3bba2b0c813a291": {
+        "visualContainers": {
+          "91ea6c21205907a002cf": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "e4b025a244d0aac2966e": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "66999c9af64700a598bd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "53699a977a0e67e1ce42",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "Anzhal Turniere"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "63774a27706b0207c256",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d674f3c607ce5c1000e5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "Turniere_Liste"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e47feb6d463b0d0d21c0",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Land"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "683df3c1331508deec8b",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Region/Staat"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "220189cf24007a96da7e",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Course_Ort"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "azureMap",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Land"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "b73583b257bb0585cdd4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3a23a45181623798586f",
+                  "type": "TopN",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "subquery",
+                        "Expression": {
+                          "Subquery": {
+                            "Query": {
+                              "Version": 2,
+                              "From": [
+                                {
+                                  "Name": "d",
+                                  "Entity": "Dim_Player",
+                                  "Type": 0
+                                },
+                                {
+                                  "Name": "a",
+                                  "Entity": "Analyse-Mearures",
+                                  "Type": 0
+                                }
+                              ],
+                              "Select": [
+                                {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "d"
+                                      }
+                                    },
+                                    "Property": "Spieler"
+                                  },
+                                  "Name": "field"
+                                }
+                              ],
+                              "OrderBy": [
+                                {
+                                  "Direction": 2,
+                                  "Expression": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "Top10_Quote"
+                                    }
+                                  }
+                                }
+                              ],
+                              "Top": 10
+                            }
+                          }
+                        },
+                        "Type": 2
+                      },
+                      {
+                        "Name": "d",
+                        "Entity": "Dim_Player",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "Spieler"
+                                }
+                              }
+                            ],
+                            "Table": {
+                              "SourceRef": {
+                                "Source": "subquery"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Player"
+                        }
+                      },
+                      "Property": "Spieler"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c20c96f096d09c8ca80e",
+                  "type": "Advanced",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "b",
+                        "Entity": "Basis-Measures",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Comparison": {
+                            "ComparisonKind": 2,
+                            "Left": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "b"
+                                  }
+                                },
+                                "Property": "Anzahl_Teilnahmen"
+                              }
+                            },
+                            "Right": {
+                              "Literal": {
+                                "Value": "20L"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "Anzahl_Teilnahmen"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0e157b5217a138e5cabc",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Top10_Quote"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0c24cd5704a943d11a97",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Spieler"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "63dbefbac0c6434ee903",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_SG_Total"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Spieler"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "17e6da979b6d610921f7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8562f92fead7565e2396",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Player"
+                        }
+                      },
+                      "Property": "Spieler"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4129600860a12e0cca2b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Top10_Quote"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7ee1f0f6347ea7270a12",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Spieler"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "08e2da90883d37111502",
+                  "type": "Categorical",
+                  "expression": {
+                    "GroupRef": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Player"
+                        }
+                      },
+                      "Property": "Teilnahmen_Gruppe",
+                      "GroupedColumns": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Dim_Player"
+                              }
+                            },
+                            "Property": "Anzahl_Teilnahmen_Spieler"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Player"
+                        }
+                      },
+                      "Property": "Spieler"
+                    }
+                  }
+                ],
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Top10_Quote"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e977ab55683c638149d2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "277cbc91dd0aaa3847d3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Preisgeld_je_Cut_Teilnahme"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Preisgeld_je_Cut_Teilnahme"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "d19ef3329251c9e527e4": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "e8cd644e4a00877ba0a0": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "2c6fec2b7cb01f93ecf4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "967cca410e208e010a83",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "90edef7a32bc4b7359e4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "eae500d137b78462662c",
+                  "type": "Categorical",
+                  "expression": {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Land"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "HierarchyLevel": {
+                      "Expression": {
+                        "Hierarchy": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Hierarchy": "Land Hierarchie"
+                        }
+                      },
+                      "Level": "Land"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "d23a7de985b1d77397d6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "70f6d9b83b97786cf276": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "eb7291211d40210d53fa": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "49551dc79e0b2cca7e45": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "28a50ce7656d753a11d6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "8374d44d84470fd5a949": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

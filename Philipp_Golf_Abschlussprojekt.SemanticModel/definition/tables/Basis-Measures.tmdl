@@ -1,0 +1,131 @@
+table Basis-Measures
+	lineageTag: 304ec3f0-4e6b-4172-aa4e-34e5d3e3b5e2
+
+	measure AVG_SG_Total = AVERAGE(Fact_Ergebnisse[SG_Total])
+		lineageTag: 45a881a7-a84b-4fdf-aa55-5b9e5d9a10db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_Preisgeld = AVERAGE(Dim_Tournaments[Preisgeld (Mio.)])
+		formatString: #,##0.00" Mio. $"
+		lineageTag: 48c3acc1-c039-43a1-9427-9f815030f001
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure AVG_PreisgeldX = AVERAGEX(Dim_Tournaments, [Preisgeld (Mio.)])
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 145e9275-df6a-4075-9ff9-2df37819966c
+
+		annotation PBI_FormatHint = {"currencyCulture":"de-DE"}
+
+	measure Anzahl_Teilnahmen = COUNTROWS(Fact_Ergebnisse)
+		formatString: 0
+		lineageTag: 22b02bf0-a894-4187-988e-d13d61b1f028
+
+	measure Anzahl_Cut_Geschafft = ```
+			CALCULATE
+			(
+			    COUNTROWS(Fact_Ergebnisse), 
+			    Fact_Ergebnisse[Cut_Geschafft] = 1
+			)
+			```
+		formatString: 0
+		lineageTag: 547f1398-6120-41ce-a463-24cda23ef2cf
+
+	measure AVG_SG_Putting = AVERAGE(Fact_Ergebnisse[SG_Putting])
+		lineageTag: 26501398-409b-46c1-a42c-3caa9111dd5b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_SG_OffTee = AVERAGE(Fact_Ergebnisse[SG_OffTee])
+		lineageTag: 47c4da8e-52f2-4859-b731-b49bb4c01175
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_SG_Approach = AVERAGE(Fact_Ergebnisse[SG_Approach])
+		lineageTag: 68361d0e-f8e8-44e1-b77d-531ed998f0f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AVG_SG_AroundGreen = AVERAGE(Fact_Ergebnisse[SG_AroundGreen])
+		lineageTag: b4d72900-1731-4024-bc10-09e53e59a4b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Anzhal Turniere' = DISTINCTCOUNT(Fact_Ergebnisse[Tournamentid])
+		formatString: 0
+		lineageTag: 2df6ca06-392d-48b3-8ba8-b1db4a58de33
+
+	measure Turniere_Liste =
+			
+			CONCATENATEX(
+			    VALUES(Dim_Tournaments[Tournament Name]),
+			    Dim_Tournaments[Tournament Name],
+			    ", "
+			)
+		lineageTag: 5e9770fe-ebd6-4eb5-8b8c-2f0f38760f43
+
+	measure SG_Wert_je_Kategorie =
+			
+			SWITCH(
+			    SELECTEDVALUE(SG_Kategorie_Tooltip[Kategorie]),
+			    "Putting", [AVG_SG_Putting],
+			    "Approach", [AVG_SG_Approach],
+			    "OffTee", [AVG_SG_OffTee],
+			    "AroundGreen", [AVG_SG_AroundGreen]
+			)
+		lineageTag: 95227f53-2712-474a-b747-90366504d1d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Anzahl_Siege =
+			
+			CALCULATE(
+			    COUNTROWS(Fact_Ergebnisse),
+			    Fact_Ergebnisse[Platzierung] = 1
+			)
+		formatString: 0
+		lineageTag: 1bf2f89a-6851-4640-82c0-57c1b1f6c902
+
+	measure 'Anzahl Top 10' =
+			CALCULATE
+			(
+			    COUNTROWS(Fact_Ergebnisse),
+			    Fact_Ergebnisse[Platzierung] > 0,
+			    Fact_Ergebnisse[Platzierung] <= 10
+			)
+		formatString: 0
+		lineageTag: ed6e3021-5acd-43c3-aadf-d02cfd8f3c2a
+
+	measure Erste_Saison =
+			CALCULATE
+			(
+			    MIN(Dim_Tournaments[Saison]),
+			    Fact_Ergebnisse
+			)
+		formatString: 0
+		lineageTag: d14ed5fd-3671-4cb5-8896-d47e41c18e2e
+
+	measure Letzte_Saison =
+			CALCULATE
+			(
+			    MAX(Dim_Tournaments[Saison]),
+			    Fact_Ergebnisse
+			)
+		formatString: 0
+		lineageTag: 66053cc0-5ed2-4d07-b9a4-c138d7109278
+
+	partition Basis-Measures = m
+		mode: import
+		source =
+				let
+				    Quelle = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSinNza1Uio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Spalte ""1""" = _t]),
+				    #"Geänderter Typ" = Table.TransformColumnTypes(Quelle,{{"Spalte ""1""", type text}}),
+				    #"Entfernte Spalten" = Table.RemoveColumns(#"Geänderter Typ",{"Spalte ""1"""})
+				in
+				    #"Entfernte Spalten"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

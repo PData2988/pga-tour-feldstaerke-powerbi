@@ -1,0 +1,218 @@
+table Dim_Tournaments
+	lineageTag: 0ad39b9e-35a6-434f-9559-8a06d6130fc1
+
+	column Tournamentid
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fb42868-2a94-4ff7-88f6-e642cb2bed7f
+		summarizeBy: none
+		sourceColumn: Tournamentid
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tournament Name'
+		dataType: string
+		lineageTag: 050629a7-c8ee-4099-bb58-92d482a05475
+		summarizeBy: none
+		sourceColumn: Tournament Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Course
+		dataType: string
+		lineageTag: 3e6d1f37-094f-4deb-a047-594999a21a92
+		summarizeBy: none
+		sourceColumn: Course
+
+		annotation SummarizationSetBy = Automatic
+
+	column Course_Ort
+		dataType: string
+		lineageTag: 8593475b-bb70-4122-857d-dd34a72dcde8
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Course_Ort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region/Staat
+		dataType: string
+		lineageTag: b36e40e5-f6d1-4b24-9ff1-d07a600e902c
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Region/Staat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Staat
+		dataType: string
+		lineageTag: 657a1541-4389-4d14-9620-c045894ed9a7
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Staat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Land
+		dataType: string
+		lineageTag: aeec63aa-f1da-4cdd-9aa0-7ec5486a838a
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Land
+
+		annotation SummarizationSetBy = Automatic
+
+	column Datum
+		dataType: dateTime
+		formatString: d. mmmm yyyy
+		lineageTag: 4318439e-4dc8-421a-9b61-51e4a975b895
+		summarizeBy: none
+		sourceColumn: Datum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Preisgeld (Mio.)'
+		dataType: decimal
+		formatString: #,##0.00" Mio. $"
+		lineageTag: 8170e9b7-1d2f-4360-8366-fc76cff12142
+		summarizeBy: sum
+		sourceColumn: Preisgeld (Mio.)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Saison
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fb368c9-7e8f-4e56-8924-910dbc5d6458
+		summarizeBy: none
+		sourceColumn: Saison
+
+		annotation SummarizationSetBy = User
+
+	column Cut_im_Tournament
+		dataType: int64
+		formatString: 0
+		lineageTag: 866337a9-4b93-408d-8b21-c8ac676d9ba0
+		summarizeBy: sum
+		sourceColumn: Cut_im_Tournament
+
+		annotation SummarizationSetBy = Automatic
+
+	column Land_Geocoding
+		dataType: string
+		lineageTag: a9546ac0-f3a0-475b-bf05-2000fc8afb3f
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Land_Geocoding
+
+		annotation SummarizationSetBy = Automatic
+
+	column AVG_SGTotal_Turnier =
+			
+			AVERAGEX(RELATEDTABLE(Fact_Ergebnisse), Fact_Ergebnisse[SG_Total])
+		formatString: 0.00
+		lineageTag: 734366d6-a885-4be6-8b4d-b4313b250fa1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ausreißer_Kategorie_Fix =
+			
+			IF(
+			    ISBLANK(Dim_Tournaments[AVG_SGTotal_Turnier]),
+			    "Keine SG-Daten",
+			    VAR GesamtMittel = AVERAGEX(ALL(Dim_Tournaments), Dim_Tournaments[AVG_SGTotal_Turnier])
+			    VAR GesamtStdAbw = STDEVX.P(ALL(Dim_Tournaments), Dim_Tournaments[AVG_SGTotal_Turnier])
+			    VAR ZScore = DIVIDE(Dim_Tournaments[AVG_SGTotal_Turnier] - GesamtMittel, GesamtStdAbw)
+			    RETURN
+			        IF(ABS(ZScore) >= 1.5, "Ausreißer (≥1,5σ)", "Normal")
+			)
+		lineageTag: 253a48a9-37c0-4dc5-8d04-60e2d017d75e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cut Ja/Nein' =
+			
+			IF
+			    (Dim_Tournaments[Cut_im_Tournament] = 0, "Nein", "Ja")
+		lineageTag: 9f99331b-0070-4618-97a7-4e38df3f9594
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Land Hierarchie'
+		lineageTag: fedb5606-def5-4268-aa26-9f541a1609ea
+
+		level Land
+			lineageTag: 32fef8fb-cbb0-4b5f-8cb4-a90bd14e9797
+			column: Land
+
+		level Region/Staat
+			lineageTag: 649b36b6-c2f5-4cd1-8357-07470e375108
+			column: Region/Staat
+
+		level Course_Ort
+			lineageTag: ac04ccdc-a39e-4f3a-bd16-e4159b5dc5ff
+			column: Course_Ort
+
+	partition Dim_Tournaments = m
+		mode: import
+		queryGroup: Product
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+				    #"Ersetzter Wert6" = Table.ReplaceValue(#"Geänderter Typ",".",",",Replacer.ReplaceText,{"purse"}),
+				    #"Geänderter Typ9" = Table.TransformColumnTypes(#"Ersetzter Wert6",{{"purse", Currency.Type}}),
+				    #"Sortierte Zeilen1" = Table.Sort(#"Geänderter Typ9",{{"purse", Order.Descending}}),
+				    #"Entfernte Spalten" = Table.RemoveColumns(#"Sortierte Zeilen1",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+				    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+				    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+				    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+				    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+				    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+				    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+				    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+				    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+				    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+				    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+				    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+				    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+				    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+				    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"Player_initial_last", "player id", "hole_par", "strokes", "hole_DKP", "hole_FDP", "hole_SDP", "streak_DKP", "streak_FDP", "streak_SDP", "n_rounds", "made_cut", "pos", "finish_DKP", "finish_FDP", "finish_SDP", "total_DKP", "total_FDP", "total_SDP", "player", "Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total", "Hat_SG_Daten", "pos_display"}),
+				    #"Entfernte Duplikate" = Table.Distinct(#"Entfernte Spalten1", {"tournament id"}),
+				    #"Spalte nach Trennzeichen teilen" = Table.SplitColumn(#"Entfernte Duplikate", "course", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"course.1", "course.2"}),
+				    #"Geänderter Typ6" = Table.TransformColumnTypes(#"Spalte nach Trennzeichen teilen",{{"course.1", type text}, {"course.2", type text}}),
+				    #"Spalte nach Trennzeichen teilen1" = Table.SplitColumn(#"Geänderter Typ6", "course.2", Splitter.SplitTextByEachDelimiter({","}, QuoteStyle.Csv, false), {"course.2.1", "course.2.2"}),
+				    #"Geänderter Typ7" = Table.TransformColumnTypes(#"Spalte nach Trennzeichen teilen1",{{"course.2.1", type text}, {"course.2.2", type text}}),
+				    #"Ersetzter Wert5" = Table.ReplaceValue(#"Geänderter Typ7"," Ontario, Canada","Canada",Replacer.ReplaceText,{"course.2.2"}),
+				    #"Umbenannte Spalten2" = Table.RenameColumns(#"Ersetzter Wert5",{{"course.2.1", "course_location"}, {"course.1", "course"}, {"course.2.2", "region"}}),
+				    #"Abgeschnittener Text" = Table.TransformColumns(#"Umbenannte Spalten2",{{"region", Text.Trim, type text}}),
+				    #"Hinzugefügte benutzerdefinierte Spalte1" = Table.AddColumn(#"Abgeschnittener Text", "country", each if Text.Length([region]) = 2 then "USA" else [region]),
+				    #"Neu angeordnete Spalten" = Table.ReorderColumns(#"Hinzugefügte benutzerdefinierte Spalte1",{"tournament id", "tournament name", "course", "course_location", "region", "country", "date", "purse (Mio.)", "season", "no_cut"}),
+				    #"Zusammengeführte Abfragen" = Table.NestedJoin(#"Neu angeordnete Spalten", {"region"}, #"STG_Mapping Table", {"Code"}, "STG_Mapping Table", JoinKind.LeftOuter),
+				    #"Erweiterte STG_Mapping Table" = Table.ExpandTableColumn(#"Zusammengeführte Abfragen", "STG_Mapping Table", {"state"}, {"STG_Mapping Table.state"}),
+				    #"Neu angeordnete Spalten1" = Table.ReorderColumns(#"Erweiterte STG_Mapping Table",{"tournament id", "tournament name", "course", "course_location", "region", "STG_Mapping Table.state", "country", "date", "purse (Mio.)", "season", "no_cut"}),
+				    #"Geänderter Typ8" = Table.TransformColumnTypes(#"Neu angeordnete Spalten1",{{"country", type text}}),
+				    #"Umbenannte Spalten3" = Table.RenameColumns(#"Geänderter Typ8",{{"tournament name", "Tournament Name"}, {"course", "Course"}, {"course_location", "Course_Ort"}, {"region", "Region/Staat"}, {"STG_Mapping Table.state", "Staat"}, {"country", "Land"}, {"purse (Mio.)", "Preisgeld (Mio.)"}, {"season", "Saison"}, {"date", "Datum"}, {"no_cut", "Cut_im_Tournament"}, {"tournament id", "Tournamentid"}}),
+				    #"Sortierte Zeilen" = Table.Sort(#"Umbenannte Spalten3",{{"Preisgeld (Mio.)", Order.Descending}}),
+				    #"Ersetzter Wert7" = Table.ReplaceValue(#"Sortierte Zeilen","England","United Kingdom",Replacer.ReplaceText,{"Land"}),
+				    #"Ersetzter Wert8" = Table.ReplaceValue(#"Ersetzter Wert7","Scotland","United Kingdom",Replacer.ReplaceText,{"Land"}),
+				    #"Ersetzter Wert9" = Table.ReplaceValue(#"Ersetzter Wert8","Northern Ireland","United Kingdom",Replacer.ReplaceText,{"Land"}),
+				    #"Duplizierte Spalte1" = Table.DuplicateColumn(#"Ersetzter Wert9", "Land", "Land - Kopie"),
+				    #"Umbenannte Spalten4" = Table.RenameColumns(#"Duplizierte Spalte1",{{"Land - Kopie", "Land_Geocoding"}})
+				in
+				    #"Umbenannte Spalten4"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

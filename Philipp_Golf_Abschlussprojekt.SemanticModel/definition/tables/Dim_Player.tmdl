@@ -1,0 +1,274 @@
+table Dim_Player
+	lineageTag: 25993807-2143-41c0-a58a-bbfb14cf5779
+
+	column spielerid
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ab1b70c-47a3-4f12-9e5c-a1fb1ce678f5
+		summarizeBy: none
+		sourceColumn: spielerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spieler
+		dataType: string
+		lineageTag: 74805179-638c-4afe-9750-2b5b61caa2ba
+		summarizeBy: none
+		sourceColumn: Spieler
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anzahl_Teilnahmen_Spieler = COUNTROWS(RELATEDTABLE(Fact_Ergebnisse))
+		formatString: 0
+		lineageTag: 38a8c5ad-a626-487e-826c-7b9cbfa52172
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Dim_Player","TableItemName":"Teilnahmen_Gruppe","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Teilnahmen_Gruppe =
+			SWITCH(
+				TRUE,
+				ISBLANK('Dim_Player'[Anzahl_Teilnahmen_Spieler]),
+				"(Leer)",
+				'Dim_Player'[Anzahl_Teilnahmen_Spieler] IN {60,
+					61,
+					62,
+					63,
+					64,
+					65,
+					66,
+					67,
+					70,
+					71,
+					72,
+					73,
+					74,
+					75,
+					76,
+					78,
+					79,
+					80,
+					81,
+					82,
+					84,
+					85,
+					87,
+					88,
+					89,
+					90,
+					91,
+					92,
+					93,
+					94,
+					95,
+					96,
+					97,
+					98,
+					99},
+				"Mittel (60-99)",
+				'Dim_Player'[Anzahl_Teilnahmen_Spieler] IN {142,
+					143,
+					144,
+					146,
+					147,
+					148,
+					149,
+					151,
+					152,
+					154,
+					157,
+					158,
+					159,
+					160,
+					161,
+					162,
+					163,
+					164,
+					165,
+					166,
+					167,
+					168,
+					169,
+					171,
+					172,
+					173,
+					174,
+					175,
+					177,
+					178,
+					181,
+					182,
+					185,
+					186,
+					187,
+					188,
+					189,
+					190,
+					191,
+					192,
+					193,
+					194,
+					198,
+					203,
+					209,
+					212},
+				"Sehr viel (142+)",
+				'Dim_Player'[Anzahl_Teilnahmen_Spieler] IN {100,
+					101,
+					102,
+					103,
+					104,
+					105,
+					106,
+					109,
+					111,
+					112,
+					113,
+					114,
+					115,
+					116,
+					117,
+					118,
+					119,
+					120,
+					121,
+					122,
+					123,
+					124,
+					125,
+					126,
+					127,
+					128,
+					129,
+					130,
+					131,
+					132,
+					133,
+					134,
+					135,
+					137,
+					138,
+					139,
+					140,
+					141},
+				"Viel (100-141)",
+				'Dim_Player'[Anzahl_Teilnahmen_Spieler] IN {20,
+					21,
+					22,
+					23,
+					24,
+					25,
+					26,
+					27,
+					28,
+					29,
+					30,
+					31,
+					32,
+					33,
+					34,
+					35,
+					36,
+					37,
+					39,
+					40,
+					41,
+					42,
+					43,
+					44,
+					45,
+					46,
+					47,
+					49,
+					50,
+					51,
+					53,
+					54,
+					55,
+					56,
+					57,
+					59},
+				"Wenig (20-59)",
+				'Dim_Player'[Anzahl_Teilnahmen_Spieler] IN {1,
+					2,
+					3,
+					4,
+					5,
+					6,
+					7,
+					8,
+					9,
+					10,
+					11,
+					12,
+					13,
+					14,
+					15,
+					16,
+					17,
+					18,
+					19},
+				"Zu wenig Daten",
+				"Sonstige"
+			)
+		formatString: 0
+		lineageTag: e601c5b1-54cd-4eb3-bce0-5492309f6d3d
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Dim_Player"
+				          }
+				        },
+				        "Property": "Anzahl_Teilnahmen_Spieler"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"Dim_Player"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"GroupItems":[{"DisplayName":"(Leer)","BlankDefaultPlaceholder":true},{"DisplayName":"Mittel (60-99)","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"Values":[[{"Literal":{"Value":"60L"}}],[{"Literal":{"Value":"61L"}}],[{"Literal":{"Value":"62L"}}],[{"Literal":{"Value":"63L"}}],[{"Literal":{"Value":"64L"}}],[{"Literal":{"Value":"65L"}}],[{"Literal":{"Value":"66L"}}],[{"Literal":{"Value":"67L"}}],[{"Literal":{"Value":"70L"}}],[{"Literal":{"Value":"71L"}}],[{"Literal":{"Value":"72L"}}],[{"Literal":{"Value":"73L"}}],[{"Literal":{"Value":"74L"}}],[{"Literal":{"Value":"75L"}}],[{"Literal":{"Value":"76L"}}],[{"Literal":{"Value":"78L"}}],[{"Literal":{"Value":"79L"}}],[{"Literal":{"Value":"80L"}}],[{"Literal":{"Value":"81L"}}],[{"Literal":{"Value":"82L"}}],[{"Literal":{"Value":"84L"}}],[{"Literal":{"Value":"85L"}}],[{"Literal":{"Value":"87L"}}],[{"Literal":{"Value":"88L"}}],[{"Literal":{"Value":"89L"}}],[{"Literal":{"Value":"90L"}}],[{"Literal":{"Value":"91L"}}],[{"Literal":{"Value":"92L"}}],[{"Literal":{"Value":"93L"}}],[{"Literal":{"Value":"94L"}}],[{"Literal":{"Value":"95L"}}],[{"Literal":{"Value":"96L"}}],[{"Literal":{"Value":"97L"}}],[{"Literal":{"Value":"98L"}}],[{"Literal":{"Value":"99L"}}]]}}},{"DisplayName":"Sehr viel (142+)","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"Values":[[{"Literal":{"Value":"142L"}}],[{"Literal":{"Value":"143L"}}],[{"Literal":{"Value":"144L"}}],[{"Literal":{"Value":"146L"}}],[{"Literal":{"Value":"147L"}}],[{"Literal":{"Value":"148L"}}],[{"Literal":{"Value":"149L"}}],[{"Literal":{"Value":"151L"}}],[{"Literal":{"Value":"152L"}}],[{"Literal":{"Value":"154L"}}],[{"Literal":{"Value":"157L"}}],[{"Literal":{"Value":"158L"}}],[{"Literal":{"Value":"159L"}}],[{"Literal":{"Value":"160L"}}],[{"Literal":{"Value":"161L"}}],[{"Literal":{"Value":"162L"}}],[{"Literal":{"Value":"163L"}}],[{"Literal":{"Value":"164L"}}],[{"Literal":{"Value":"165L"}}],[{"Literal":{"Value":"166L"}}],[{"Literal":{"Value":"167L"}}],[{"Literal":{"Value":"168L"}}],[{"Literal":{"Value":"169L"}}],[{"Literal":{"Value":"171L"}}],[{"Literal":{"Value":"172L"}}],[{"Literal":{"Value":"173L"}}],[{"Literal":{"Value":"174L"}}],[{"Literal":{"Value":"175L"}}],[{"Literal":{"Value":"177L"}}],[{"Literal":{"Value":"178L"}}],[{"Literal":{"Value":"181L"}}],[{"Literal":{"Value":"182L"}}],[{"Literal":{"Value":"185L"}}],[{"Literal":{"Value":"186L"}}],[{"Literal":{"Value":"187L"}}],[{"Literal":{"Value":"188L"}}],[{"Literal":{"Value":"189L"}}],[{"Literal":{"Value":"190L"}}],[{"Literal":{"Value":"191L"}}],[{"Literal":{"Value":"192L"}}],[{"Literal":{"Value":"193L"}}],[{"Literal":{"Value":"194L"}}],[{"Literal":{"Value":"198L"}}],[{"Literal":{"Value":"203L"}}],[{"Literal":{"Value":"209L"}}],[{"Literal":{"Value":"212L"}}]]}}},{"DisplayName":"Viel (100-141)","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"Values":[[{"Literal":{"Value":"100L"}}],[{"Literal":{"Value":"101L"}}],[{"Literal":{"Value":"102L"}}],[{"Literal":{"Value":"103L"}}],[{"Literal":{"Value":"104L"}}],[{"Literal":{"Value":"105L"}}],[{"Literal":{"Value":"106L"}}],[{"Literal":{"Value":"109L"}}],[{"Literal":{"Value":"111L"}}],[{"Literal":{"Value":"112L"}}],[{"Literal":{"Value":"113L"}}],[{"Literal":{"Value":"114L"}}],[{"Literal":{"Value":"115L"}}],[{"Literal":{"Value":"116L"}}],[{"Literal":{"Value":"117L"}}],[{"Literal":{"Value":"118L"}}],[{"Literal":{"Value":"119L"}}],[{"Literal":{"Value":"120L"}}],[{"Literal":{"Value":"121L"}}],[{"Literal":{"Value":"122L"}}],[{"Literal":{"Value":"123L"}}],[{"Literal":{"Value":"124L"}}],[{"Literal":{"Value":"125L"}}],[{"Literal":{"Value":"126L"}}],[{"Literal":{"Value":"127L"}}],[{"Literal":{"Value":"128L"}}],[{"Literal":{"Value":"129L"}}],[{"Literal":{"Value":"130L"}}],[{"Literal":{"Value":"131L"}}],[{"Literal":{"Value":"132L"}}],[{"Literal":{"Value":"133L"}}],[{"Literal":{"Value":"134L"}}],[{"Literal":{"Value":"135L"}}],[{"Literal":{"Value":"137L"}}],[{"Literal":{"Value":"138L"}}],[{"Literal":{"Value":"139L"}}],[{"Literal":{"Value":"140L"}}],[{"Literal":{"Value":"141L"}}]]}}},{"DisplayName":"Wenig (20-59)","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"Values":[[{"Literal":{"Value":"20L"}}],[{"Literal":{"Value":"21L"}}],[{"Literal":{"Value":"22L"}}],[{"Literal":{"Value":"23L"}}],[{"Literal":{"Value":"24L"}}],[{"Literal":{"Value":"25L"}}],[{"Literal":{"Value":"26L"}}],[{"Literal":{"Value":"27L"}}],[{"Literal":{"Value":"28L"}}],[{"Literal":{"Value":"29L"}}],[{"Literal":{"Value":"30L"}}],[{"Literal":{"Value":"31L"}}],[{"Literal":{"Value":"32L"}}],[{"Literal":{"Value":"33L"}}],[{"Literal":{"Value":"34L"}}],[{"Literal":{"Value":"35L"}}],[{"Literal":{"Value":"36L"}}],[{"Literal":{"Value":"37L"}}],[{"Literal":{"Value":"39L"}}],[{"Literal":{"Value":"40L"}}],[{"Literal":{"Value":"41L"}}],[{"Literal":{"Value":"42L"}}],[{"Literal":{"Value":"43L"}}],[{"Literal":{"Value":"44L"}}],[{"Literal":{"Value":"45L"}}],[{"Literal":{"Value":"46L"}}],[{"Literal":{"Value":"47L"}}],[{"Literal":{"Value":"49L"}}],[{"Literal":{"Value":"50L"}}],[{"Literal":{"Value":"51L"}}],[{"Literal":{"Value":"53L"}}],[{"Literal":{"Value":"54L"}}],[{"Literal":{"Value":"55L"}}],[{"Literal":{"Value":"56L"}}],[{"Literal":{"Value":"57L"}}],[{"Literal":{"Value":"59L"}}]]}}},{"DisplayName":"Zu wenig Daten","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Anzahl_Teilnahmen_Spieler"}}],"Values":[[{"Literal":{"Value":"1L"}}],[{"Literal":{"Value":"2L"}}],[{"Literal":{"Value":"3L"}}],[{"Literal":{"Value":"4L"}}],[{"Literal":{"Value":"5L"}}],[{"Literal":{"Value":"6L"}}],[{"Literal":{"Value":"7L"}}],[{"Literal":{"Value":"8L"}}],[{"Literal":{"Value":"9L"}}],[{"Literal":{"Value":"10L"}}],[{"Literal":{"Value":"11L"}}],[{"Literal":{"Value":"12L"}}],[{"Literal":{"Value":"13L"}}],[{"Literal":{"Value":"14L"}}],[{"Literal":{"Value":"15L"}}],[{"Literal":{"Value":"16L"}}],[{"Literal":{"Value":"17L"}}],[{"Literal":{"Value":"18L"}}],[{"Literal":{"Value":"19L"}}]]}}},{"DisplayName":"Sonstige"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Player = m
+		mode: import
+		queryGroup: Product
+		source =
+				let
+				    Quelle = Csv.Document(File.Contents("C:\Users\Phili\Desktop\WEITERBILDUNG_DATA_ANALYST\2. SFC Modul 3 Power BI Tagesaufgaben\07.07 Power BI Abschlussprojekt\Quelldaten Golf\ASA All PGA Raw Data - Tourn Level.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Höher gestufte Header" = Table.PromoteHeaders(Quelle, [PromoteAllScalars=true]),
+				    #"Geänderter Typ" = Table.TransformColumnTypes(#"Höher gestufte Header",{{"Player_initial_last", type text}, {"tournament id", Int64.Type}, {"player id", Int64.Type}, {"hole_par", Int64.Type}, {"strokes", Int64.Type}, {"hole_DKP", Int64.Type}, {"hole_FDP", Int64.Type}, {"hole_SDP", Int64.Type}, {"streak_DKP", Int64.Type}, {"streak_FDP", Int64.Type}, {"streak_SDP", Int64.Type}, {"n_rounds", Int64.Type}, {"made_cut", Int64.Type}, {"pos", type text}, {"finish_DKP", Int64.Type}, {"finish_FDP", Int64.Type}, {"finish_SDP", Int64.Type}, {"total_DKP", Int64.Type}, {"total_FDP", Int64.Type}, {"total_SDP", Int64.Type}, {"player", type text}, {"Unnamed: 2", type text}, {"Unnamed: 3", type text}, {"Unnamed: 4", type text}, {"tournament name", type text}, {"course", type text}, {"date", type date},  {"season", Int64.Type}, {"no_cut", Int64.Type}, {"Finish", type text}, {"sg_putt", type text}, {"sg_arg", type text}, {"sg_app", type text}, {"sg_ott", type text}, {"sg_t2g", type text}, {"sg_total", type text}}),
+				    #"Entfernte Spalten" = Table.RemoveColumns(#"Geänderter Typ",{"Unnamed: 2", "Unnamed: 3", "Unnamed: 4"}),
+				    #"Geänderter Typ1" = Table.TransformColumnTypes(#"Entfernte Spalten",{{"date", type date}, {"purse", Currency.Type}}),
+				    #"Umbenannte Spalten" = Table.RenameColumns(#"Geänderter Typ1",{{"purse", "purse (Mio.)"}}),
+				    #"Geänderter Typ2" = Table.TransformColumnTypes(#"Umbenannte Spalten",{{"season", Int64.Type}}),
+				    #"Ersetzter Wert" = Table.ReplaceValue(#"Geänderter Typ2","NA","",Replacer.ReplaceText,{"Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total"}),
+				    #"Ersetzter Wert1" = Table.ReplaceValue(#"Ersetzter Wert","NA","",Replacer.ReplaceText,{"pos"}),
+				    #"Geänderter Typ3" = Table.TransformColumnTypes(#"Ersetzter Wert1",{{"pos", type number}, {"sg_putt", type number}, {"sg_arg", type number}, {"sg_app", type number}, {"sg_ott", type number}, {"sg_t2g", type number}, {"sg_total", type number}}),
+				    #"Ersetzter Wert2" = Table.ReplaceValue(#"Geänderter Typ3","W/D","WD",Replacer.ReplaceText,{"Finish"}),
+				    #"Hinzugefügte benutzerdefinierte Spalte" = Table.AddColumn(#"Ersetzter Wert2", "Hat_SG_Daten", each [sg_total] <> null),
+				    #"Geänderter Typ4" = Table.TransformColumnTypes(#"Hinzugefügte benutzerdefinierte Spalte",{{"Hat_SG_Daten", type logical}}),
+				    #"Duplizierte Spalte" = Table.DuplicateColumn(#"Geänderter Typ4", "pos", "pos - Kopie"),
+				    #"Umbenannte Spalten1" = Table.RenameColumns(#"Duplizierte Spalte",{{"pos - Kopie", "pos_display"}}),
+				    #"Geänderter Typ5" = Table.TransformColumnTypes(#"Umbenannte Spalten1",{{"pos_display", type text}}),
+				    #"Ersetzter Wert3" = Table.ReplaceValue(#"Geänderter Typ5",null,"CUT",Replacer.ReplaceValue,{"pos_display"}),
+				    #"Entfernte Spalten1" = Table.RemoveColumns(#"Ersetzter Wert3",{"tournament id", "hole_par", "strokes", "hole_DKP", "hole_FDP", "hole_SDP", "streak_DKP", "streak_FDP", "streak_SDP", "n_rounds", "made_cut", "pos", "finish_DKP", "finish_FDP", "finish_SDP", "total_DKP", "total_FDP", "total_SDP", "tournament name", "course", "date", "purse (Mio.)", "season", "no_cut", "Finish", "sg_putt", "sg_arg", "sg_app", "sg_ott", "sg_t2g", "sg_total", "Hat_SG_Daten", "pos_display"}),
+				    #"Neu angeordnete Spalten" = Table.ReorderColumns(#"Entfernte Spalten1",{"player id", "Player_initial_last", "player"}),
+				    #"Entfernte Spalten2" = Table.RemoveColumns(#"Neu angeordnete Spalten",{"Player_initial_last"}),
+				    #"Entfernte Duplikate" = Table.Distinct(#"Entfernte Spalten2", {"player"}),
+				    #"Umbenannte Spalten2" = Table.RenameColumns(#"Entfernte Duplikate",{{"player id", "spielerid"}, {"player", "Spieler"}})
+				in
+				    #"Umbenannte Spalten2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

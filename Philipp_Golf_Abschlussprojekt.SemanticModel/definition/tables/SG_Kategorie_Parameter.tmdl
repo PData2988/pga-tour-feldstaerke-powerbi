@@ -1,0 +1,51 @@
+table SG_Kategorie_Parameter
+	lineageTag: 75928654-d3be-4f31-9d6a-13060c4c17d6
+
+	column SG_Kategorie_Parameter
+		lineageTag: f649093e-d71c-4d48-b06e-bf847829520a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'SG_Kategorie_Parameter Reihenfolge'
+
+		relatedColumnDetails
+			groupByColumn: 'SG_Kategorie_Parameter Felder'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SG_Kategorie_Parameter Felder'
+		isHidden
+		lineageTag: 9cfadc5d-6c98-48e2-9d2b-81d27bdeed3c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'SG_Kategorie_Parameter Reihenfolge'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SG_Kategorie_Parameter Reihenfolge'
+		isHidden
+		formatString: 0
+		lineageTag: 7cfaa50c-74dd-4dd7-9329-72c8bcc25635
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SG_Kategorie_Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Total", NAMEOF('Basis-Measures'[AVG_SG_Total]), 0),
+				    ("Putting", NAMEOF('Basis-Measures'[AVG_SG_Putting]), 1),
+				    ("OffTee", NAMEOF('Basis-Measures'[AVG_SG_OffTee]), 2),
+				    ("AroundGreen", NAMEOF('Basis-Measures'[AVG_SG_AroundGreen]), 3),
+				    ("Approach", NAMEOF('Basis-Measures'[AVG_SG_Approach]), 4)
+				}
+
+	annotation PBI_Id = 2e3eb2f811424560bf82f75da28ac012
+

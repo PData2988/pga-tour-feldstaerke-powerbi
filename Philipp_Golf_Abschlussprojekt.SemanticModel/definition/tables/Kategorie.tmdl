@@ -1,0 +1,45 @@
+table Kategorie
+	lineageTag: e5d41614-4145-4152-837a-5759eaf9e262
+
+	column Kategorie
+		lineageTag: 10ebf617-af57-4567-bcfd-61cb3aa42c80
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Kategorie Reihenfolge'
+
+		relatedColumnDetails
+			groupByColumn: 'Kategorie Felder'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kategorie Felder'
+		lineageTag: d46765a7-cc18-438b-867f-b49a2ba4695d
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Kategorie Reihenfolge'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kategorie Reihenfolge'
+		formatString: 0
+		lineageTag: ef07dd9c-2e42-462e-863f-f9cd28d7c020
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kategorie = calculated
+		mode: import
+		source =
+				{
+				    ("Kategorie", NAMEOF('Kategorie_Auswahl_Sim'[Kategorie]), 0)
+				}
+
+	annotation PBI_Id = 3ec43af6ad374eb093633f795c8ba07e
+

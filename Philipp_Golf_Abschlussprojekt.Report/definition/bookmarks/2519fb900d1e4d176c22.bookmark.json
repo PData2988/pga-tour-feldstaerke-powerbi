@@ -1,0 +1,576 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Nav_Uebersicht",
+  "name": "2519fb900d1e4d176c22",
+  "options": {
+    "targetVisualNames": []
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "282fff0c9658dafc37db",
+    "sections": {
+      "282fff0c9658dafc37db": {
+        "visualContainers": {
+          "5f7475a1f5fa17289049": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a16e6010c076e60e101e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Cut-Quote"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d9ed75e641e035b53aea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0efcb5621a94417e37ed",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Cut-Quote_LS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "kpi",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Cut-Quote"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "b550852e9d27cd0625d4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "afd65c415b2a5cd00055",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "341aa1b7614de1258258",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier_LS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "72ae519f52c950472e2b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "kpi",
+              "objects": {}
+            }
+          },
+          "9212369a30ca6c2a0c99": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5d9e82f80b4923750450",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2a3eb510591749d621d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e97b4f10e7e0b657b640",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld_LS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "kpi",
+              "objects": {}
+            }
+          },
+          "0bd29ba6e6c3b5f8feb9": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "5c7ff6a873e8a6bffcbb": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "f4545e150a2b024b9938": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "0cbcf8efb5624cbb7e88": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "6c46305840eb1f4f2a5e": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "ba84900b0a2e33ed5233": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "668dd4600d5bb07bc690",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "82198e91493d56de8770",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "33dede76a6693e1c0892",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Analyse-Mearures"
+                        }
+                      },
+                      "Property": "Konsistenz_Index_je_Turnier"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Basis-Measures"
+                        }
+                      },
+                      "Property": "AVG_Preisgeld"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "5134fb9dacdec994efd6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "de1935cf3e8a80c782c0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Course_Ort"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "02890e06eecc0ee29980",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Preisgeld (Mio.)"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b584312777eda048a70c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Tournament Name"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a4ae1620d4412bda601d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Dim_Tournaments"
+                            }
+                          },
+                          "Property": "Course"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b55574d0a94be843c153",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Land_Geocoding"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "945a1013790776a10511",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Region/Staat"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ad4bb50f2a2153edac36",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Land"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "azureMap",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Land_Geocoding"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "420216ade216aac7ce1f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c796d2577adbb83a2011",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Tournaments"
+                        }
+                      },
+                      "Property": "Saison"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e78b30d0df876af4e2ef": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "0742751a9f9fc309b907": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ac309419bf824f87326a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "874f89ea1dfb990b0436": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "e87bf542102e2e855767": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "883415beff6c4f213958": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5f3e16f2eed1d99d2f5f": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

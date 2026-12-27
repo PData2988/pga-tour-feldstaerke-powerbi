@@ -1,0 +1,17 @@
+table Kategorie_Auswahl_Sim
+	lineageTag: a254d0a7-d360-4e0a-8a4e-7dce304a6a32
+
+	column Kategorie
+		lineageTag: a8070290-3577-48d9-9756-aef763614b7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kategorie]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kategorie_Auswahl_Sim = calculated
+		mode: import
+		source = DATATABLE("Kategorie", STRING, {{"Putting"},{"Approach"},{"OffTee"},{"AroundGreen"}})
+
+	annotation PBI_Id = 9e1f6fc43e064fbf9a6eb4ea69d310a0
+

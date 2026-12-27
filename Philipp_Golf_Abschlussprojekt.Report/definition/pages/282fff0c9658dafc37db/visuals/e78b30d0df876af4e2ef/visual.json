@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e78b30d0df876af4e2ef",
+  "position": {
+    "x": 547.31034482758616,
+    "y": 263.72413793103448,
+    "z": 11000,
+    "height": 199.72413793103448,
+    "width": 706.20689655172418,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Seit 2015 ist das durchschnittliche Preisgeld um rund 31 % gestiegen. Gleichzeitig sinkt die Cut-Quote – ein erstes Indiz dafür, dass sich das Teilnehmerfeld verdichtet, wenngleich 2022 einen kurzzeitigen Gegentrend zeigt. Die folgenden Seiten zeigen, woran das liegt und wen es betrifft.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#1b5e3a"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

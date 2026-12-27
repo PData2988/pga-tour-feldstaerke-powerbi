@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e8cd644e4a00877ba0a0",
+  "position": {
+    "x": 960,
+    "y": 85,
+    "z": 7000,
+    "height": 306.25,
+    "width": 960,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Zwischen Top10-Quote und Konsistenz zeigt sich ein Zusammenhang, wenn auch kein zwingendes Gesetz: Jon Rahm etwa verbindet eine der höchsten Top10-Quoten (49,6 %) mit einer der besten Konsistenzwerte im Feld – ein Beleg dafür, dass sich Spitzenleistung und Verlässlichkeit nicht ausschließen. Nicht jeder Erfolgreiche ist gleichermaßen konstant: Dustin Johnson etwa erreicht eine ähnlich hohe Quote, schwankt dabei aber deutlich stärker – ein Hinweis darauf, dass es unterschiedliche Wege zum Erfolg gibt.",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#1b5e3a"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

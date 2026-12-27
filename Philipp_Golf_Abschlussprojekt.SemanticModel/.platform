@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Philipp_Golf_Abschlussprojekt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "416bc24b-077d-4a43-b02a-9811fb8af5ce"
+  }
+}

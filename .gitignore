@@ -1,0 +1,12 @@
+# Power-BI-Projekt: lokale Einstellungen und Daten-Cache (enthält die importierten Daten)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Power-BI-Datei enthält die importierten Daten
+*.pbix
+
+# Rohdaten: nicht im Repo
+data/*.csv
+
+# Präsentation nur als PDF im Repo
+docs/*.pptx

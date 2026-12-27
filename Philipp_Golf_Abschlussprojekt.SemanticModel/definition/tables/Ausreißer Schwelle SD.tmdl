@@ -1,0 +1,28 @@
+table 'Ausreißer Schwelle SD'
+	lineageTag: c121c22e-d281-43fb-b6c8-af6b9adc3b25
+
+	measure 'Ausreißer Schwelle SD Wert' = SELECTEDVALUE('Ausreißer Schwelle SD'[Ausreißer Schwelle SD], 1.5)
+		lineageTag: 45bb8578-7048-4fc5-8897-25de308fbf32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ausreißer Schwelle SD'
+		lineageTag: 50a0a004-3fc0-4b61-ae0c-da54a6573c37
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Ausreißer Schwelle SD' = calculated
+		mode: import
+		source = GENERATESERIES(0.5, 3, 0.25)
+
+	annotation PBI_Id = 17a1b42df3e8487d87f822a67be212be
+

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "744909dccb87d9064eaf",
+  "position": {
+    "x": 1450.046511627907,
+    "y": 1035.9069767441861,
+    "z": 1000,
+    "height": 44.651162790697676,
+    "width": 469.953488372093,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Philipp Merten, Modul Power BI Abschlussprojekt, 19.07.2026",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

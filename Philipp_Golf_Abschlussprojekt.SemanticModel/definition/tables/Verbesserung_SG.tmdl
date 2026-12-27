@@ -1,0 +1,28 @@
+table Verbesserung_SG
+	lineageTag: a3559eb4-8708-48c2-bf03-c98538ec0648
+
+	measure 'Verbesserung_SG Wert' = SELECTEDVALUE('Verbesserung_SG'[Verbesserung_SG])
+		lineageTag: 193d5b56-a7fa-4f4f-8236-d6f232553269
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Verbesserung_SG
+		lineageTag: e801e8bd-dc7b-4487-8d7a-f4c24ee99888
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Verbesserung_SG = calculated
+		mode: import
+		source = GENERATESERIES(-1, 1, 0.1)
+
+	annotation PBI_Id = d1e1a2c2e95140c38fbf902b938565d2
+

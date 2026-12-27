@@ -1,0 +1,431 @@
+table Analyse-Mearures
+	lineageTag: 8de36c90-f886-43af-937b-89edb2420218
+
+	measure Cut-Quote = DIVIDE([Anzahl_Cut_Geschafft], [Anzahl_Teilnahmen])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 1
+		lineageTag: d3183dbd-2697-4ed4-a2b3-64345626e37d
+
+	measure AVG_Preisgeld_LY =
+			CALCULATE
+			(
+			    [AVG_Preisgeld],
+			    SAMEPERIODLASTYEAR(Dim_Datum[Datum])
+			)
+		formatString: #,##0.00" Mio. $"
+		isHidden
+		lineageTag: bda9538a-f0d3-4499-b1b5-8825217397bd
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure AVG_Preisgeld_SoS = DIVIDE([AVG_Preisgeld] - [AVG_Preisgeld_LS], [AVG_Preisgeld_LS])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 1
+		lineageTag: 8080d85c-8d95-414c-af85-55c9d6e5ee46
+
+	measure Cut-Quote_LS =
+			
+			VAR AktuelleSaison = MAX(Dim_Tournaments[Saison])
+			RETURN
+			    CALCULATE([Cut-Quote], Dim_Tournaments[Saison] = AktuelleSaison - 1)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 428e4812-1914-4c93-acbb-03f8944c1863
+
+	measure Cut_Quote_SoS = DIVIDE([Cut-Quote] - [Cut-Quote_LS], [Cut-Quote_LS])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 1
+		lineageTag: 5115279f-925b-43cb-96de-e983f443388c
+
+	measure AVG_SG_Total_LS =
+			
+			VAR AktuelleSaison = MAX(Dim_Tournaments[Saison])
+			RETURN
+			    CALCULATE([AVG_SG_Total], Dim_Tournaments[Saison] = AktuelleSaison - 1)
+		lineageTag: 067d9036-da56-4458-a005-032c8bd3aefa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SG_Total_SoS = DIVIDE([AVG_SG_Total] - [AVG_SG_Total_LS], [AVG_SG_Total_LS])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 2
+		lineageTag: d387407e-4740-4814-9a0e-27aa899a7e24
+
+	measure Konsistenz-Index_SG_Total = STDEV.P(Fact_Ergebnisse[SG_Total])
+		displayFolder: Kapitel 2
+		lineageTag: 4524194e-40ba-4a18-b927-727f8e208eb3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_SG_Total_LS =
+			
+			VAR AktuelleSaison = MAX(Dim_Tournaments[Saison])
+			RETURN
+			    CALCULATE([Konsistenz-Index_SG_Total], Dim_Tournaments[Saison] = AktuelleSaison - 1)
+		displayFolder: Kapitel 2
+		lineageTag: b6257a75-fde5-4306-af68-3de798c31967
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz-Index_SG_Total_SoS = DIVIDE([Konsistenz-Index_SG_Total] - [Konsistenz_Index_SG_Total_LS], [Konsistenz_Index_SG_Total_LS])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 2
+		lineageTag: 8904a65f-38de-41a5-871d-bc68782b958d
+
+	measure Konsistenz_Index_je_Turnier =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_Total]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: ccc4ed79-33a0-4bf3-a7e6-1e7fdf5b7fee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_LS =
+			
+			VAR AktuelleSaison = MAX(Dim_Tournaments[Saison])
+			RETURN
+			    CALCULATE([Konsistenz_Index_je_Turnier], Dim_Tournaments[Saison] = AktuelleSaison - 1)
+		lineageTag: 194af76e-5602-48bd-a153-8eef825e6e30
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_SoS = DIVIDE([Konsistenz_Index_je_Turnier] - [Konsistenz_Index_je_Turnier_LS], [Konsistenz_Index_je_Turnier_LS])
+		formatString: 0,00%;-0,00%
+		displayFolder: Kapitel 2
+		lineageTag: 9b48aa03-b535-4745-a320-7e143f10555e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Spannweite_je_Turnier_SG_Total =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_Total]) - MIN(Fact_Ergebnisse[SG_Total]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 0b1d9606-2422-4856-a56d-72c152ce9f85
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_je_Turnier_SG_OffTee =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_OffTee]) - MIN(Fact_Ergebnisse[SG_OffTee]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 0dbaaac8-29b1-44e2-a73b-96664a39896f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_je_Turnier_SG_Approach =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_Approach]) - MIN(Fact_Ergebnisse[SG_Approach]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 827b6e79-81d0-408f-9179-dbc606b23bb2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_je_Turnier_SG_AroundGreen =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_AroundGreen]) - MIN(Fact_Ergebnisse[SG_AroundGreen]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 0e782bfe-6ed2-40e2-a458-31b8955495ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_je_Turnier_SG_Putting =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_Putting]) - MIN(Fact_Ergebnisse[SG_Putting]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 7a105811-2188-441a-950d-acc2ac0d064a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_je_Turnier_SG_T2G =
+			AVERAGEX
+			(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(MAX(Fact_Ergebnisse[SG_TeetoGreen]) - MIN(Fact_Ergebnisse[SG_TeetoGreen]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 9e64a87d-4cd2-4859-8b91-5f8f2830e088
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_Total = MAX(Fact_Ergebnisse[SG_Total]) - MIN(Fact_Ergebnisse[SG_Total])
+		displayFolder: Kapitel 2
+		lineageTag: 35d35a8b-5407-4170-a535-485c186e5ed2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_OffTee = MAX(Fact_Ergebnisse[SG_OffTee]) - MIN(Fact_Ergebnisse[SG_OffTee])
+		displayFolder: Kapitel 2
+		lineageTag: c0f1cbcd-15ae-4395-8153-c335141a93aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_Approach = MAX(Fact_Ergebnisse[SG_Approach]) - MIN(Fact_Ergebnisse[SG_Approach])
+		displayFolder: Kapitel 2
+		lineageTag: 37f0d33f-f63e-4bbb-914a-e4585c15e5c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_AroundGreen = MAX(Fact_Ergebnisse[SG_AroundGreen]) - MIN(Fact_Ergebnisse[SG_AroundGreen])
+		displayFolder: Kapitel 2
+		lineageTag: 3711ca67-d7cc-4b59-ab87-9f42119ba686
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_Putting = MAX(Fact_Ergebnisse[SG_Putting]) - MIN(Fact_Ergebnisse[SG_Putting])
+		displayFolder: Kapitel 2
+		lineageTag: 18411cd7-f635-4839-a2d9-89beb8c83334
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Spannweite_SG_T2G = MAX(Fact_Ergebnisse[SG_TeetoGreen]) - MIN(Fact_Ergebnisse[SG_TeetoGreen])
+		displayFolder: Kapitel 2
+		lineageTag: 54b34ef7-8ebe-4a6f-a520-f7bb68e391d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Top10_Quote =
+			
+			VAR Top10Anzahl =
+			    CALCULATE(
+			        COUNTROWS(Fact_Ergebnisse),
+			        Fact_Ergebnisse[Platzierung] > 0,
+			        Fact_Ergebnisse[Platzierung] <= 10
+			    )
+			RETURN
+			    DIVIDE(Top10Anzahl, [Anzahl_Teilnahmen])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Kapitel 3
+		lineageTag: 59e303dd-eb6a-4237-bec6-9cc7ba5e0986
+
+	measure Konsistenz_Index_je_Spieler = ```
+			
+			    AVERAGEX(
+			        VALUES(Dim_Player[spielerid]),
+			        CALCULATE(STDEV.P(Fact_Ergebnisse[SG_Total]))
+			    )
+			```
+		displayFolder: Kapitel 3
+		lineageTag: e3bdd65d-0371-4e01-a661-8fa69e9f3bd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Preisgeld_je_Cut_Teilnahme = ```
+			
+			    DIVIDE(
+			        AVERAGE(Dim_Tournaments[Preisgeld (Mio.)]),
+			        [Cut-Quote]
+			    )
+			```
+		formatString: #,##0.00" Mio. $"
+		displayFolder: Kapitel 3
+		lineageTag: 4f106fe5-42b5-496c-ab56-3be49169ab1a
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure AVG_Preisgeld_LS =
+			
+			VAR AktuelleSaison = MAX(Dim_Tournaments[Saison])
+			RETURN
+			    CALCULATE([AVG_Preisgeld], Dim_Tournaments[Saison] = AktuelleSaison - 1)
+		formatString: #,##0.00" Mio. $"
+		lineageTag: 78abcb2b-2cde-4ccc-aafc-9da89fba73a1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Konsistenz_Index_je_Turnier_Putting =
+			
+			AVERAGEX(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_Putting]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 5960c3f2-449c-4e45-bb29-a147ba0e5df7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_Approach =
+			
+			AVERAGEX(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_Approach]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 9a8db3f4-e508-4275-b081-ddc22de29230
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_OffTee =
+			
+			AVERAGEX(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_OffTee]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 5a76d55e-dcf9-413a-80c0-4994f33f0d42
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_AroundGreen =
+			
+			AVERAGEX(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_AroundGreen]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 7ea1b720-e973-41b1-b2bb-27e411ed951d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Konsistenz_Index_je_Turnier_Tee2Green =
+			
+			AVERAGEX(
+			    VALUES(Dim_Tournaments[Tournamentid]),
+			    CALCULATE(STDEV.P(Fact_Ergebnisse[SG_TeetoGreen]))
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 7bdf9628-1220-474e-826a-c650ddd22962
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Ausreißer_Schwelle_SD = GENERATESERIES(0.5, 3, 0.25)
+		displayFolder: Kapitel 2
+		lineageTag: e20fb249-c940-4003-92d5-8508171db4fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ZScore_SGTotal =
+			
+			VAR AktuellerWert = [AVG_SG_Total]
+			VAR GesamtMittel =
+			    CALCULATE([AVG_SG_Total], ALLSELECTED(Dim_Tournaments))
+			VAR GesamtStdAbw =
+			    CALCULATE(
+			        STDEVX.P(VALUES(Dim_Tournaments[Tournamentid]), [AVG_SG_Total]),
+			        ALLSELECTED(Dim_Tournaments)
+			    )
+			RETURN
+			    ABS(DIVIDE(AktuellerWert - GesamtMittel, GesamtStdAbw))
+		displayFolder: Kapitel 2
+		lineageTag: adc26d6d-ff5b-4b38-abf3-8c1140876202
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ausreißer_Schwelle_SD Value' =
+			
+			SELECTEDVALUE('Ausreißer Schwelle SD'[Ausreißer Schwelle SD], 1.5)
+		displayFolder: Kapitel 2
+		lineageTag: 40a04ab8-9358-4404-8ee8-9f85e9bba4ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Ausreißer_Kategorie =
+			
+			VAR AktuellerWert = [AVG_SG_Total]
+			VAR GesamtMittel = CALCULATE([AVG_SG_Total], ALLSELECTED(Dim_Tournaments))
+			VAR GesamtStdAbw =
+			    CALCULATE(
+			        STDEVX.P(VALUES(Dim_Tournaments[Tournamentid]), [AVG_SG_Total]),
+			        ALLSELECTED(Dim_Tournaments)
+			    )
+			VAR ZScore = DIVIDE(AktuellerWert - GesamtMittel, GesamtStdAbw)
+			RETURN
+			    IF(ABS(ZScore) >= [Ausreißer_Schwelle_SD Value], "Ausreißer", "Normal")
+		displayFolder: Kapitel 2
+		lineageTag: 06cc41de-6f7b-4339-887f-ce63a38b56c6
+
+	measure Titel_Streudiagramm =
+			
+			"Preisgeld vs. " &
+			SWITCH(
+			    SELECTEDVALUE('SG_Kategorie_Parameter'[SG_Kategorie_Parameter Reihenfolge]),
+			    0, "SG Total",
+			    1, "SG Putting",
+			    4, "SG Approach",
+			    2, "SG OffTee",
+			    3, "SG AroundGreen"
+			)
+		displayFolder: Kapitel 2
+		lineageTag: 45589035-bf8d-4e07-838b-d591b3f68193
+
+	measure SG_Kategorie_Basis =
+			
+			SWITCH(
+			    SELECTEDVALUE(Kategorie_Auswahl_Sim[Kategorie]),
+			    "Putting", [AVG_SG_Putting],
+			    "Approach", [AVG_SG_Approach],
+			    "OffTee", [AVG_SG_OffTee],
+			    "AroundGreen", [AVG_SG_AroundGreen]
+			)
+		lineageTag: a7c67ce5-b79e-441d-b51e-342cc6dd8afa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SG_Total_Simuliert =
+			
+			[AVG_SG_Total] + [Verbesserung_SG Wert]
+		lineageTag: 63e0607a-d2aa-403b-a4da-005eddc414ea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SG_Basis_Anzeige =
+			
+			SWITCH(
+			    SELECTEDVALUE(Kategorie_Anzeige[Kategorie]),
+			    "Putting", [AVG_SG_Putting],
+			    "Approach", [AVG_SG_Approach],
+			    "OffTee", [AVG_SG_OffTee],
+			    "AroundGreen", [AVG_SG_AroundGreen]
+			)
+		lineageTag: 76464349-19f7-4efd-9bef-b9ce02443fc5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SG_Simuliert_Anzeige =
+			
+			VAR AktuelleZeile = SELECTEDVALUE(Kategorie_Anzeige[Kategorie])
+			VAR AusgewaehlteKategorie = SELECTEDVALUE(Kategorie_Auswahl_Sim[Kategorie])
+			RETURN
+			    [SG_Basis_Anzeige] +
+			    IF(AktuelleZeile = AusgewaehlteKategorie, [Verbesserung_SG Wert], 0)
+		lineageTag: 543ad648-5ba4-4472-b42e-f430bf98fd28
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SG-Differenz = [SG_Simuliert_Anzeige] - [SG_Basis_Anzeige]
+		lineageTag: e1b1dd5c-b9da-4215-a224-80c385d8749d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Analyse-Mearures = m
+		mode: import
+		source =
+				let
+				    Quelle = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WSinNza1Uio0FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Spalte ""1""" = _t]),
+				    #"Geänderter Typ" = Table.TransformColumnTypes(Quelle,{{"Spalte ""1""", type text}}),
+				    #"Entfernte Spalten" = Table.RemoveColumns(#"Geänderter Typ",{"Spalte ""1"""})
+				in
+				    #"Entfernte Spalten"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

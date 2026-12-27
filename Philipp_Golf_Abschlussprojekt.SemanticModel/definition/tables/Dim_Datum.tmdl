@@ -1,0 +1,53 @@
+table Dim_Datum
+	lineageTag: d3a2f9ac-4bd5-4ed7-aa0e-15306bfc4d5c
+
+	column Datum
+		formatString: Short Date
+		lineageTag: 2007e8d3-3977-4ae7-bb07-2cc4fa6ff8c6
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Jahr = YEAR(Dim_Datum[Datum])
+		formatString: 0
+		lineageTag: ba5882e1-48e8-4802-8f91-ead6ab3a099c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonatNr = MONTH(Dim_Datum[Datum])
+		formatString: 0
+		lineageTag: bd36ace6-a87e-4089-ba06-dab7e2fefb29
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monat = FORMAT(Dim_Datum[Datum], "MMMM")
+		lineageTag: f14b9a62-8ca9-4755-a8a0-1d8316323ec7
+		summarizeBy: none
+		sortByColumn: MonatNr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag = DAY(Dim_Datum[Datum])
+		formatString: 0
+		lineageTag: 1c39eff0-8559-470e-8734-7f13c8dab0b2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quartal = "Q" & QUARTER(Dim_Datum[Datum])
+		lineageTag: f3ba59aa-01a6-4f15-b47a-73deb7802d64
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Datum = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = cecebf557b53475c8eafa727e94da55b
+

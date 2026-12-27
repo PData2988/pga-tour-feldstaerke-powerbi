@@ -1,0 +1,17 @@
+table Kategorie_Anzeige
+	lineageTag: db898e7a-c136-40e5-9c3c-e051c9400578
+
+	column Kategorie
+		lineageTag: 231dc4ba-ab9a-4d71-a956-7fa8f85d0772
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Kategorie]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kategorie_Anzeige = calculated
+		mode: import
+		source = DATATABLE("Kategorie", STRING, {{"Putting"},{"Approach"},{"OffTee"},{"AroundGreen"}})
+
+	annotation PBI_Id = 2ac337d6dddd4924a4215a67b2da4bd2
+
